@@ -1,0 +1,194 @@
+:root {
+    --bg: #1a1412;        /* Café casi negro */
+    --card: #2c2420;      /* Café chocolate */
+    --accent: #00f5ff;    /* Cian neón */
+    --accent2: #d4a373;   /* Dorado café */
+    --text: #fefae0;      /* Crema */
+    --muted: #a98467;     /* Café suave */
+    --border: #432818;    /* Borde madera */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text); /* Actualizado para fondo oscuro */
+    padding: 16px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px; /* Un poco más grande para elegancia */
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.lead {
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.panel {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.panel h2 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+}
+
+.panel.wide {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+input[type="text"], input[type="datetime-local"], input[type="number"], input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    background: #3d302a; /* Fondo café oscuro */
+    border: 1px solid var(--border);
+    color: white;
+    margin-top: 6px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--accent);
+}
+
+.actions {
+    margin-top: 12px;
+}
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 15px var(--accent);
+    transform: translateY(-2px);
+}
+
+.tables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.tableCard {
+    width: 180px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    transition: border 0.3s;
+}
+
+.tableCard:hover {
+    border-color: var(--accent);
+}
+
+.tableCard img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover; /* Ajuste profesional de tu imagen */
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.tableName {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--accent2);
+}
+
+.tableDesc {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.reportArea {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.report-card {
+    padding: 15px;
+    background: #3d302a;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    font-size: 14px;
+    color: var(--text);
+}
+
+.report-card h4 {
+    margin: 0 0 8px 0;
+    color: var(--accent);
+}
+
+.report-card p {
+    margin: 5px 0;
+    color: var(--text);
+    opacity: 0.9;
+}
+
+/* Estilos de scroll elegantes */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+@media(max-width:820px){
+    .main { grid-template-columns: 1fr; }
+}
